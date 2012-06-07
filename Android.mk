@@ -24,6 +24,11 @@ LLVM_ROOT_PATH := $(call get_llvm_root_path)
 
 include $(CLEAR_VARS)
 
+LLVM_VER :=
+ifeq ($(BOARD_USE_QCOM_LLVM_CLANG_RS),true)
+	LLVM_VER := RS
+endif
+
 LOCAL_MODULE := librsloader
 
 LOCAL_MODULE_TAGS := optional
@@ -103,7 +108,7 @@ LOCAL_SHARED_LIBRARIES := \
 LOCAL_STATIC_LIBRARIES := \
   librsloader \
   libcutils \
-  libLLVMSupport
+  lib${LLVM_VER}LLVMSupport
 
 LOCAL_SRC_FILES := \
   android/test-librsloader.c
@@ -129,7 +134,7 @@ LOCAL_LDFLAGS := \
 LOCAL_STATIC_LIBRARIES := \
   librsloader \
   libcutils \
-  libLLVMSupport
+  lib${LLVM_VER}LLVMSupport
 
 LOCAL_SRC_FILES := \
   android/test-librsloader.c
@@ -153,7 +158,7 @@ LOCAL_SHARED_LIBRARIES := \
   libstlport
 
 LOCAL_STATIC_LIBRARIES := \
-  libLLVMSupport
+  lib${LLVM_VER}LLVMSupport
 
 LOCAL_SRC_FILES := \
   lib/ELFHeader.cpp \
