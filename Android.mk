@@ -16,7 +16,7 @@
 
 LOCAL_PATH := $(call my-dir)
 
-LLVM_ROOT_PATH := external/llvm
+LLVM_ROOT_PATH := $(call get_llvm_root_path)
 
 #=============================================================================
 # android librsloader for libbcc (Device)
@@ -107,7 +107,7 @@ LOCAL_SHARED_LIBRARIES := \
 LOCAL_STATIC_LIBRARIES := \
   librsloader \
   libcutils \
-  libLLVMSupport
+  lib${LLVM_VER}LLVMSupport
 
 LOCAL_SRC_FILES := \
   android/test-librsloader.c
@@ -133,7 +133,7 @@ LOCAL_LDLIBS := \
 LOCAL_STATIC_LIBRARIES := \
   librsloader \
   libcutils \
-  libLLVMSupport
+  lib${LLVM_VER}LLVMSupport
 
 LOCAL_SRC_FILES := \
   android/test-librsloader.c
@@ -157,7 +157,7 @@ LOCAL_SHARED_LIBRARIES := \
   libstlport
 
 LOCAL_STATIC_LIBRARIES := \
-  libLLVMSupport
+  lib${LLVM_VER}LLVMSupport
 
 LOCAL_SRC_FILES := \
   lib/ELFHeader.cpp \
